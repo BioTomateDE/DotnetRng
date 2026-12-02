@@ -4,11 +4,11 @@ A Rust implementation of .NET's Random algorithm based on Knuth's subtractive me
 
 This crate is:
 
-* tested to match exactly with .NET generated values
-* extremely lightweight (no dependencies, low amount of code)
-* entirely usable in constant evaluation (all functions are marked as `const`)
-* compatible with embedded systems (`no_std` and `no_alloc`)
-* platform-independent (no usage of `usize` or pointers in `struct`s)
+- tested to match exactly with C# generated values
+- extremely lightweight (no dependencies, low amount of code)
+- entirely usable in constant evaluation (all functions are marked as `const`)
+- compatible with embedded systems (`no_std` and `no_alloc`)
+- platform-independent (no usage of `usize` or pointers in `struct`s)
 
 ## Usage
 

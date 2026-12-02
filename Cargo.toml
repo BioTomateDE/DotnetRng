@@ -1,16 +1,24 @@
 [package]
 name = "dotnet-rng"
-version = "1.0.5"
-authors = ["BioTomateDE <biotomatede@proton.me>"]
+version = "1.0.6"
+authors = ["BioTomateDE <rust@biotomate.dev>"]
 edition = "2024"
 rust-version = "1.85.1"
 description = "Implementation of .NET's Random algorithm based on Knuth's subtractive method"
 readme = "README.md"
-repository = "https://codeberg.org/BioTomateDE/DotnetRNG"
+repository = "https://github.com/BioTomateDE/DotnetRNG"
 license = "MIT"
 keywords = ["rng", "random", "knuth", "dotnet", "csharp"]
 categories = ["no-std", "no-std::no-alloc", "algorithms", "mathematics"]
 exclude = ["/testgen/", "/tests/"]
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_results = "warn"
+
+[lints.clippy]
+nursery = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
 
 [badges]
 maintenance.status = "as-is"

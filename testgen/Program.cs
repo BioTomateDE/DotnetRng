@@ -1,12 +1,6 @@
 ﻿using System.Text;
 
 int[] seeds = [
-    -2147483648,
-    -2147483647,
-    -2147483646,
-    -161803399,
-    -161803398,
-    -161803397,
     0,
     1,
     2,
@@ -21,6 +15,12 @@ int[] seeds = [
     161803399,
     2147483646,
     2147483647,
+    -2147483648,
+    -2147483647,
+    -2147483646,
+    -161803399,
+    -161803398,
+    -161803397,
 ];
 
 (int, int)[] ranges = [
@@ -50,19 +50,22 @@ sb.AppendLine("use dotnet_rng::DotnetRng;");
 sb.AppendLine();
 
 
-foreach (int seed in seeds) {
+foreach (int seed in seeds)
+{
     RunTest("next", "next()", seed, rng => rng.Next().ToString());
     RunTest("i64", "next_i64()", seed, rng => rng.NextInt64().ToString());
     RunTest("double", "next_f64().to_bits()", seed, rng => BitConverter.DoubleToUInt64Bits(rng.NextDouble()).ToString());
     RunTest("float", "next_f32().to_bits()", seed, rng => BitConverter.SingleToUInt32Bits(rng.NextSingle()).ToString());
 
     byte[] buffer = new byte[byteCount];
-    RunTest("bytes", "next_bytes()", seed, rng => {
+    RunTest("bytes", "next_bytes()", seed, rng =>
+    {
         rng.NextBytes(buffer);
         return "[" + string.Join(", ", buffer) + "]";
-    });
+    }, true);
 
-    foreach ((int start, int end) in ranges) {
+    foreach ((int start, int end) in ranges)
+    {
         RunTest(
             $"range_{Int2Str(start)}_to_{Int2Str(end)}",
             $"next_range({start}, {end})",
@@ -77,7 +80,8 @@ foreach (int seed in seeds) {
             rng => rng.NextInt64(start, end).ToString()
         );
 
-        if (start == 0) {
+        if (start == 0)
+        {
             RunTest(
                 $"max_{Int2Str(end)}",
                 $"next_range(0, {end})",
@@ -95,19 +99,25 @@ foreach (int seed in seeds) {
     }
 }
 
-Console.WriteLine(sb);
+Console.Write(sb);
 
 ///////////////////
-string Int2Str(int number) => number.ToString().Replace("-", "neg_");
+string Int2Str(int number) => number.ToString().Replace("-", "neg");
 
-void MakeTest(ref StringBuilder sb, string name, int seed, string funcCall, string[] values) {
+void MakeTest(ref StringBuilder sb, string name, int seed, string funcCall, string[] values, bool skipfmt = false)
+{
+    if (skipfmt)
+    {
+        sb.AppendLine("#[rustfmt::skip]");
+    }
     sb.AppendLine("#[test]");
     sb.Append($"fn seed_{Int2Str(seed)}_");
     sb.Append(name);
     sb.AppendLine("() {");
     sb.AppendLine($"    let mut rng = DotnetRng::new({seed});");
 
-    foreach (string value in values) {
+    foreach (string value in values)
+    {
         sb.AppendLine($"    assert_eq!(rng.{funcCall}, {value});");
     }
 
@@ -115,11 +125,13 @@ void MakeTest(ref StringBuilder sb, string name, int seed, string funcCall, stri
     sb.AppendLine();
 }
 
-void RunTest(string name, string funcCall, int seed, Func<Random, string> sample) {
+void RunTest(string name, string funcCall, int seed, Func<Random, string> sample, bool skipfmt = false)
+{
     Random rng = new(seed);
     string[] values = new string[sampleCount];
-    for (int i = 0; i < sampleCount; i++) {
+    for (int i = 0; i < sampleCount; i++)
+    {
         values[i] = sample(rng);
     }
-    MakeTest(ref sb, name, seed, funcCall, values);
+    MakeTest(ref sb, name, seed, funcCall, values, skipfmt);
 }

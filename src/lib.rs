@@ -1,7 +1,6 @@
 #![doc = include_str!("../README.md")]
 #![no_std]
-#![forbid(unsafe_code)]
-#![warn(clippy::nursery, clippy::cargo, missing_docs)]
+#![warn(missing_docs)]
 
 /// MSEED is based on an approximation of the golden ratio (phi):
 /// MSEED ≈ φ * 10^8
@@ -192,7 +191,6 @@ impl DotnetRng {
             }
 
             // The chances of this happening is 1 in 9223372036854775807.
-            cold();
         }
     }
 
@@ -261,8 +259,7 @@ impl DotnetRng {
                 return num;
             }
 
-            // Very low chance for the number to round to 1.0
-            cold();
+            // Very low chance for the number to round to 1.0, causing another iteration
         }
     }
 
@@ -347,8 +344,3 @@ const fn _assert() {
 }
 
 const _: () = assert!(size_of::<DotnetRng>() == 228);
-
-// This can be replaced by `core::hint::cold_path` when MSRV >= 1.95.0
-#[inline(always)]
-#[cold]
-const fn cold() {}
